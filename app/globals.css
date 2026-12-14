@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Libre+Caslon+Display&display=swap');
+
+@import "tailwindcss";
+
+@theme inline {
+  --color-gold: #C9A84C;
+  --color-gold-light: #E2C97E;
+  --color-gold-dark: #A07830;
+  --color-charcoal: #1A1A1A;
+  --color-off-white: #F9F6F0;
+  --font-primary: 'Outfit', sans-serif;
+  --font-display: 'Libre Caslon Display', serif;
+  --radius: 0px;
+}
+
+* {
+  border-radius: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: #F9F6F0;
+  color: #1A1A1A;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Libre Caslon Display', serif;
+}
+
+.font-primary {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ── Hero logo gold shimmer ── */
+@keyframes goldShimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+@keyframes goldPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.88; }
+}
+
+.hero-logo {
+  /* intrinsic ratio of the SVG: 1072 × 591 ≈ 1.814:1 */
+  aspect-ratio: 1072 / 591;
+
+  /* SVG mask — only logo pixels are visible */
+  -webkit-mask-image: url('/1804_sa_logo.svg');
+  mask-image: url('/1804_sa_logo.svg');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+
+  /* Gold gradient — fewer stops, wider spread for a slower sweep */
+  background: linear-gradient(
+    105deg,
+    #6b4f1a 0%,
+    #a07830 15%,
+    #c9a84c 30%,
+    #e8d48a 42%,
+    #fff8d6 50%,
+    #e8d48a 58%,
+    #c9a84c 70%,
+    #a07830 85%,
+    #6b4f1a 100%
+  );
+  background-size: 400% 100%;
+
+  /* 18 s shimmer sweep + 12 s gentle breathing pulse */
+  animation:
+    goldShimmer 18s linear infinite,
+    goldPulse 12s ease-in-out infinite;
+}
+
+/* ── Hero background ken-burns ── */
+@keyframes kenBurns {
+  0%   { transform: scale(1)    translateX(0%)   translateY(0%); }
+  33%  { transform: scale(1.06) translateX(-1%)  translateY(-0.5%); }
+  66%  { transform: scale(1.04) translateX(1%)   translateY(0.5%); }
+  100% { transform: scale(1)    translateX(0%)   translateY(0%); }
+}
+
+.hero-bg {
+  animation: kenBurns 28s ease-in-out infinite;
+  /* slightly oversized so the pan never reveals a gap at the edges */
+  width: 110%;
+  height: 110%;
+  top: -5%;
+  left: -5%;
+  position: absolute;
+  background-image: url('/image_landscape.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
